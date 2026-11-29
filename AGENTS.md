@@ -3,6 +3,7 @@
 Read [the shared workflow](docs/ai/COLLABORATION.md), [project map](docs/ai/PROJECT.md)
 and [handoff](docs/ai/HANDOFF.md) before editing.
 
+- Use [EF Core for all database access](docs/ai/COLLABORATION.md#ef-core-is-the-database-access-layer) and typed migration operations for new schema changes.
 - Preserve entity/configuration/naming conventions and relational ownership.
 - Standing user requirement, effective 2026-11-12: every future new or changed
   interactive feature/page must also support Xbox controllers. Coordinate the

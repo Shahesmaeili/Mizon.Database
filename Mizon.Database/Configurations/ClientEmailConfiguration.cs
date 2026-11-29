@@ -1,4 +1,4 @@
-﻿namespace Mizon.Database.Configurations;
+namespace Mizon.Database.Configurations;
 
 internal sealed class ClientEmailConfiguration : IEntityTypeConfiguration<ClientEmail>
 {
@@ -8,6 +8,8 @@ internal sealed class ClientEmailConfiguration : IEntityTypeConfiguration<Client
             .IsRequired()
             .IsUnicode(false)
             .HasMaxLength(128);
+
+        builder.HasIndex(x => new { x.Email, x.IsActive });
 
         builder.HasOne(x => x.Client)
        .WithMany(x => x.ClientEmails)

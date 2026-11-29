@@ -1,4 +1,4 @@
-﻿namespace Mizon.Database.Configurations;
+namespace Mizon.Database.Configurations;
 
 internal sealed class ClientUsernameConfiguration : IEntityTypeConfiguration<ClientUsername>
 {
@@ -8,6 +8,8 @@ internal sealed class ClientUsernameConfiguration : IEntityTypeConfiguration<Cli
             .IsRequired()
             .IsUnicode(false)
             .HasMaxLength(64);
+
+        builder.HasIndex(x => new { x.Username, x.IsActive });
 
         builder.HasOne(x => x.Client)
 .WithMany(x => x.ClientUsernames)

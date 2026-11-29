@@ -1,5 +1,13 @@
 # Database handoff — 2026-11-10
 
+## Active identity lookup indexes — 2026-11-29
+
+The EF model indexes (Username, IsActive) and (Email, IsActive) for the
+server's registration and sign-in predicates. The code-first migration
+adds and removes only these indexes. EF reported no model drift and
+the database regression suite passed. Existing SQL-era data transforms
+remain in published migration history.
+
 ## Music comment discussion — 2026-11-20
 
 Comments now have optional same-track parents and posting platforms, unique
