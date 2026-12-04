@@ -1,5 +1,11 @@
 # Database handoff — 2026-11-10
 
+## Track view timeline index — 2026-12-04
+
+The new code-first migration replaces the MusicViews foreign-key index with
+a composite key on MusicId and CreateDateTime. This preserves prefix
+lookups and supports a bounded timestamp range for the track view chart.
+
 ## Active identity lookup indexes — 2026-11-29
 
 The EF model indexes (Username, IsActive) and (Email, IsActive) for the

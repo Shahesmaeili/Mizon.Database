@@ -4,6 +4,8 @@ internal sealed class MusicViewConfiguration : IEntityTypeConfiguration<MusicVie
 {
     public void Configure(EntityTypeBuilder<MusicView> builder)
     {
+        builder.HasIndex(view => new { view.MusicId, view.CreateDateTime });
+
         builder.HasOne(x => x.Music)
 .WithMany(x => x.MusicViews)
 .HasForeignKey(x => x.MusicId)

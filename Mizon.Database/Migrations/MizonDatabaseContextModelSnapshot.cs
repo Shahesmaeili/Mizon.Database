@@ -16,7 +16,7 @@ namespace Mizon.Database.Migrations
         // If you encounter a merge conflict in the line below, it means you need to
         // discard one of the migration branches and recreate its migrations on top of
         // the other branch. See https://aka.ms/efcore-docs-migrations-conflicts for more info.
-        public override string LastMigrationId => "20261129114529_AddClientIdentityLookupIndexes";
+        public override string LastMigrationId => "20261204153903_IndexMusicViewsByTrackAndTime";
 
         protected override void BuildModel(ModelBuilder modelBuilder)
         {
@@ -2947,7 +2947,7 @@ namespace Mizon.Database.Migrations
 
                     b.HasIndex("ClientId");
 
-                    b.HasIndex("MusicId");
+                    b.HasIndex("MusicId", "CreateDateTime");
 
                     b.HasIndex("PlatformVersionId");
 
