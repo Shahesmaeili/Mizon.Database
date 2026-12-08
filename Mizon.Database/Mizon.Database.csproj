@@ -1,11 +1,13 @@
-﻿<Project Sdk="Microsoft.NET.Sdk">
+<Project Sdk="Microsoft.NET.Sdk">
 
   <PropertyGroup>
     <TargetFramework>net11.0</TargetFramework>
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>
     <IsAotCompatible>true</IsAotCompatible>
-    <Platforms>AnyCPU;x64</Platforms>
+    <Platforms>AnyCPU;x64;ARM64</Platforms>
+    <!-- EF tooling loads this managed library on the build host during cross-builds. -->
+    <PlatformTarget>AnyCPU</PlatformTarget>
     <!-- Generate the model during the build so consumers never use stale metadata.
          Queries belong to the consuming projects and must be precompiled there. -->
     <EFScaffoldModelStage Condition="'$(DesignTimeBuild)' != 'true'">build</EFScaffoldModelStage>

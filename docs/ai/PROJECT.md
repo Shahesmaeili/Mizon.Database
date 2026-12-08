@@ -33,6 +33,14 @@ the complete API is not certified NativeAOT. Do not patch generated interceptors
 or suppress broad warnings to pretend otherwise. See the detailed existing
 [model/performance README](../../Mizon.Database/README.md).
 
+## ARM64 and model generation
+
+The database assembly stays AnyCPU so EF can load it on the build host
+during a cross-build. The consuming process selects the native ARM64 runtime
+and, on Windows, the matching Microsoft.Data.SqlClient SNI asset. Build the
+solution with `-p:Platform=ARM64` and verify the consumer's RID-specific
+publish. Routine builds and model generation do not update a live database.
+
 ## Build and safe tests
 
 From this repository root:

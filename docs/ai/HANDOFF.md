@@ -1,5 +1,13 @@
 # Database handoff — 2026-11-10
 
+## ARM64 consumer builds — 2026-12-08
+
+The EF model library remains AnyCPU so EF can load it during cross-builds. The
+Windows and Linux ARM64 server publishes built against it, and the Windows
+output contained the ARM64 SqlClient SNI DLL. The 41 x64 model/SaveChanges
+regressions passed without opening SQL connections. ARM64 live SQL was not
+exercised.
+
 ## Track view timeline index — 2026-12-04
 
 The new code-first migration replaces the MusicViews foreign-key index with
