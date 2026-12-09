@@ -16,7 +16,7 @@ namespace Mizon.Database.Migrations
         // If you encounter a merge conflict in the line below, it means you need to
         // discard one of the migration branches and recreate its migrations on top of
         // the other branch. See https://aka.ms/efcore-docs-migrations-conflicts for more info.
-        public override string LastMigrationId => "20261209091458_AddMusicFileStructures";
+        public override string LastMigrationId => "20261209094642_DistinctMusicFileStructureColors";
 
         protected override void BuildModel(ModelBuilder modelBuilder)
         {
@@ -2422,6 +2422,9 @@ namespace Mizon.Database.Migrations
 
                     b.HasKey("Id");
 
+                    b.HasIndex("AccentColorHex")
+                        .IsUnique();
+
                     b.HasIndex("PublicId")
                         .IsUnique();
 
@@ -2434,7 +2437,7 @@ namespace Mizon.Database.Migrations
                         new
                         {
                             Id = 1,
-                            AccentColorHex = "#8796B5",
+                            AccentColorHex = "#91C83E",
                             CreateDateTime = new DateTimeOffset(new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
                             PersianTitle = "بازهٔ آغاز فایل",
                             PublicId = new Guid("36bcaa6b-510e-41aa-a406-7c2d82257eca"),
@@ -2443,7 +2446,7 @@ namespace Mizon.Database.Migrations
                         new
                         {
                             Id = 2,
-                            AccentColorHex = "#A692BB",
+                            AccentColorHex = "#EE4851",
                             CreateDateTime = new DateTimeOffset(new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
                             PersianTitle = "بازهٔ انتهای فایل",
                             PublicId = new Guid("7d6deffd-eece-4b79-9c60-40550848bd5f"),
@@ -2452,7 +2455,7 @@ namespace Mizon.Database.Migrations
                         new
                         {
                             Id = 3,
-                            AccentColorHex = "#41BEEB",
+                            AccentColorHex = "#25C3D0",
                             CreateDateTime = new DateTimeOffset(new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
                             PersianTitle = "مقدمه",
                             PublicId = new Guid("2f3939d6-8ca1-46ae-b99a-1e4263186630"),
@@ -2461,7 +2464,7 @@ namespace Mizon.Database.Migrations
                         new
                         {
                             Id = 4,
-                            AccentColorHex = "#C398F4",
+                            AccentColorHex = "#AD73F1",
                             CreateDateTime = new DateTimeOffset(new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
                             PersianTitle = "پایان‌بندی موسیقی",
                             PublicId = new Guid("11505926-d6da-4a46-98e9-8c90369df838"),
@@ -2470,7 +2473,7 @@ namespace Mizon.Database.Migrations
                         new
                         {
                             Id = 5,
-                            AccentColorHex = "#F3B449",
+                            AccentColorHex = "#F1C942",
                             CreateDateTime = new DateTimeOffset(new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
                             PersianTitle = "وقفهٔ موسیقایی",
                             PublicId = new Guid("ef3668e3-dc1a-4836-b521-8ffdc93e6362"),
@@ -2479,7 +2482,7 @@ namespace Mizon.Database.Migrations
                         new
                         {
                             Id = 6,
-                            AccentColorHex = "#9A83F7",
+                            AccentColorHex = "#8294A9",
                             CreateDateTime = new DateTimeOffset(new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
                             PersianTitle = "پل",
                             PublicId = new Guid("e5671f07-9168-46dc-8b5a-c2a29a355940"),
@@ -2488,7 +2491,7 @@ namespace Mizon.Database.Migrations
                         new
                         {
                             Id = 7,
-                            AccentColorHex = "#55CBAA",
+                            AccentColorHex = "#20BA80",
                             CreateDateTime = new DateTimeOffset(new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
                             PersianTitle = "بخش بی‌کلام",
                             PublicId = new Guid("44c06493-828e-4a28-9c88-316a849ae625"),
@@ -2497,7 +2500,7 @@ namespace Mizon.Database.Migrations
                         new
                         {
                             Id = 8,
-                            AccentColorHex = "#F78066",
+                            AccentColorHex = "#F58C3D",
                             CreateDateTime = new DateTimeOffset(new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
                             PersianTitle = "تک‌نوازی",
                             PublicId = new Guid("549cb925-1497-4e16-84bb-d6d89fbdd0aa"),
@@ -2506,7 +2509,7 @@ namespace Mizon.Database.Migrations
                         new
                         {
                             Id = 9,
-                            AccentColorHex = "#50ADFA",
+                            AccentColorHex = "#497AFA",
                             CreateDateTime = new DateTimeOffset(new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
                             PersianTitle = "بند",
                             PublicId = new Guid("039129d3-52b5-4809-96bb-c0251736559e"),
@@ -2515,7 +2518,7 @@ namespace Mizon.Database.Migrations
                         new
                         {
                             Id = 10,
-                            AccentColorHex = "#E770BB",
+                            AccentColorHex = "#EA59B0",
                             CreateDateTime = new DateTimeOffset(new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
                             PersianTitle = "ترجیع‌بند یا کورس",
                             PublicId = new Guid("709535ba-7e5d-4c62-9af0-3c44b6c23bd7"),

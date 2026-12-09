@@ -2,7 +2,8 @@
 
 ## Timed music file structure — 2026-12-09
 
-MusicFileStructureTypes seeds ten bilingual lookup entries with colors.
+MusicFileStructureTypes seeds ten bilingual lookup entries with distinct colors.
+A unique color index protects the [waveform palette](tasks/2026-12-09-distinct-waveform-tag-colors.md).
 MusicFileStructures stores ordered millisecond ranges per audio file. See the
 [schema and local seed verification](tasks/2026-12-09-music-file-structures.md).
 
