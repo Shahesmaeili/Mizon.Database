@@ -16,7 +16,7 @@ namespace Mizon.Database.Migrations
         // If you encounter a merge conflict in the line below, it means you need to
         // discard one of the migration branches and recreate its migrations on top of
         // the other branch. See https://aka.ms/efcore-docs-migrations-conflicts for more info.
-        public override string LastMigrationId => "20261204153903_IndexMusicViewsByTrackAndTime";
+        public override string LastMigrationId => "20261209091458_AddMusicFileStructures";
 
         protected override void BuildModel(ModelBuilder modelBuilder)
         {
@@ -2353,6 +2353,176 @@ namespace Mizon.Database.Migrations
                     b.ToTable("MusicFileStemTypes");
                 });
 
+            modelBuilder.Entity("Mizon.Database.Entities.MusicFileStructure", b =>
+                {
+                    var id = b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(id);
+
+                    b.Property<DateTimeOffset>("CreateDateTime")
+                        .HasColumnType("datetimeoffset");
+
+                    b.Property<int>("EndTimeInMilliseconds")
+                        .HasColumnType("int");
+
+                    b.Property<int>("MusicFileId")
+                        .HasColumnType("int");
+
+                    b.Property<int>("MusicFileStructureTypeId")
+                        .HasColumnType("int");
+
+                    b.Property<int>("StartTimeInMilliseconds")
+                        .HasColumnType("int");
+
+                    b.Property<DateTimeOffset?>("UpdateDateTime")
+                        .HasColumnType("datetimeoffset");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("MusicFileStructureTypeId");
+
+                    b.HasIndex("MusicFileId", "StartTimeInMilliseconds")
+                        .IsUnique();
+
+                    b.ToTable("MusicFileStructures", t =>
+                        {
+                            t.HasCheckConstraint("CK_MusicFileStructures_TimeRange", "[StartTimeInMilliseconds] >= 0 AND [EndTimeInMilliseconds] > [StartTimeInMilliseconds]");
+                        });
+                });
+
+            modelBuilder.Entity("Mizon.Database.Entities.MusicFileStructureType", b =>
+                {
+                    b.Property<int>("Id")
+                        .HasColumnType("int");
+
+                    b.Property<string>("AccentColorHex")
+                        .IsRequired()
+                        .HasMaxLength(7)
+                        .HasColumnType("nvarchar(7)");
+
+                    b.Property<DateTimeOffset>("CreateDateTime")
+                        .HasColumnType("datetimeoffset");
+
+                    b.Property<string>("PersianTitle")
+                        .HasMaxLength(32)
+                        .HasColumnType("nvarchar(32)");
+
+                    b.Property<Guid>("PublicId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<string>("Title")
+                        .IsRequired()
+                        .HasMaxLength(32)
+                        .HasColumnType("nvarchar(32)");
+
+                    b.Property<DateTimeOffset?>("UpdateDateTime")
+                        .HasColumnType("datetimeoffset");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("PublicId")
+                        .IsUnique();
+
+                    b.HasIndex("Title")
+                        .IsUnique();
+
+                    b.ToTable("MusicFileStructureTypes");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1,
+                            AccentColorHex = "#8796B5",
+                            CreateDateTime = new DateTimeOffset(new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            PersianTitle = "بازهٔ آغاز فایل",
+                            PublicId = new Guid("36bcaa6b-510e-41aa-a406-7c2d82257eca"),
+                            Title = "start"
+                        },
+                        new
+                        {
+                            Id = 2,
+                            AccentColorHex = "#A692BB",
+                            CreateDateTime = new DateTimeOffset(new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            PersianTitle = "بازهٔ انتهای فایل",
+                            PublicId = new Guid("7d6deffd-eece-4b79-9c60-40550848bd5f"),
+                            Title = "end"
+                        },
+                        new
+                        {
+                            Id = 3,
+                            AccentColorHex = "#41BEEB",
+                            CreateDateTime = new DateTimeOffset(new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            PersianTitle = "مقدمه",
+                            PublicId = new Guid("2f3939d6-8ca1-46ae-b99a-1e4263186630"),
+                            Title = "intro"
+                        },
+                        new
+                        {
+                            Id = 4,
+                            AccentColorHex = "#C398F4",
+                            CreateDateTime = new DateTimeOffset(new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            PersianTitle = "پایان‌بندی موسیقی",
+                            PublicId = new Guid("11505926-d6da-4a46-98e9-8c90369df838"),
+                            Title = "outro"
+                        },
+                        new
+                        {
+                            Id = 5,
+                            AccentColorHex = "#F3B449",
+                            CreateDateTime = new DateTimeOffset(new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            PersianTitle = "وقفهٔ موسیقایی",
+                            PublicId = new Guid("ef3668e3-dc1a-4836-b521-8ffdc93e6362"),
+                            Title = "break"
+                        },
+                        new
+                        {
+                            Id = 6,
+                            AccentColorHex = "#9A83F7",
+                            CreateDateTime = new DateTimeOffset(new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            PersianTitle = "پل",
+                            PublicId = new Guid("e5671f07-9168-46dc-8b5a-c2a29a355940"),
+                            Title = "bridge"
+                        },
+                        new
+                        {
+                            Id = 7,
+                            AccentColorHex = "#55CBAA",
+                            CreateDateTime = new DateTimeOffset(new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            PersianTitle = "بخش بی‌کلام",
+                            PublicId = new Guid("44c06493-828e-4a28-9c88-316a849ae625"),
+                            Title = "inst"
+                        },
+                        new
+                        {
+                            Id = 8,
+                            AccentColorHex = "#F78066",
+                            CreateDateTime = new DateTimeOffset(new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            PersianTitle = "تک‌نوازی",
+                            PublicId = new Guid("549cb925-1497-4e16-84bb-d6d89fbdd0aa"),
+                            Title = "solo"
+                        },
+                        new
+                        {
+                            Id = 9,
+                            AccentColorHex = "#50ADFA",
+                            CreateDateTime = new DateTimeOffset(new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            PersianTitle = "بند",
+                            PublicId = new Guid("039129d3-52b5-4809-96bb-c0251736559e"),
+                            Title = "verse"
+                        },
+                        new
+                        {
+                            Id = 10,
+                            AccentColorHex = "#E770BB",
+                            CreateDateTime = new DateTimeOffset(new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            PersianTitle = "ترجیع‌بند یا کورس",
+                            PublicId = new Guid("709535ba-7e5d-4c62-9af0-3c44b6c23bd7"),
+                            Title = "chorus"
+                        });
+                });
+
             modelBuilder.Entity("Mizon.Database.Entities.MusicFileWaveform", b =>
                 {
                     b.Property<long>("Id")
@@ -4090,6 +4260,25 @@ namespace Mizon.Database.Migrations
                     b.Navigation("MusicFileStem");
                 });
 
+            modelBuilder.Entity("Mizon.Database.Entities.MusicFileStructure", b =>
+                {
+                    b.HasOne("Mizon.Database.Entities.MusicFile", "MusicFile")
+                        .WithMany("MusicFileStructures")
+                        .HasForeignKey("MusicFileId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("Mizon.Database.Entities.MusicFileStructureType", "MusicFileStructureType")
+                        .WithMany("MusicFileStructures")
+                        .HasForeignKey("MusicFileStructureTypeId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("MusicFile");
+
+                    b.Navigation("MusicFileStructureType");
+                });
+
             modelBuilder.Entity("Mizon.Database.Entities.MusicFileWaveform", b =>
                 {
                     b.HasOne("Mizon.Database.Entities.MusicFile", "MusicFile")
@@ -4761,6 +4950,8 @@ namespace Mizon.Database.Migrations
 
                     b.Navigation("MusicFileStems");
 
+                    b.Navigation("MusicFileStructures");
+
                     b.Navigation("MusicFileWaveforms");
                 });
 
@@ -4802,6 +4993,11 @@ namespace Mizon.Database.Migrations
             modelBuilder.Entity("Mizon.Database.Entities.MusicFileStemType", b =>
                 {
                     b.Navigation("MusicFileStems");
+                });
+
+            modelBuilder.Entity("Mizon.Database.Entities.MusicFileStructureType", b =>
+                {
+                    b.Navigation("MusicFileStructures");
                 });
 
             modelBuilder.Entity("Mizon.Database.Entities.MusicGenreType", b =>

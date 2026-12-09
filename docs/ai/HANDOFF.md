@@ -1,5 +1,11 @@
 # Database handoff — 2026-11-10
 
+## Timed music file structure — 2026-12-09
+
+MusicFileStructureTypes seeds ten bilingual lookup entries with colors.
+MusicFileStructures stores ordered millisecond ranges per audio file. See the
+[schema and local seed verification](tasks/2026-12-09-music-file-structures.md).
+
 ## ARM64 consumer builds — 2026-12-08
 
 The EF model library remains AnyCPU so EF can load it during cross-builds. The

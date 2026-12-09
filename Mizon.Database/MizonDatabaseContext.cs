@@ -92,6 +92,8 @@ public sealed class MizonDatabaseContext(DbContextOptions<MizonDatabaseContext> 
         modelBuilder.ApplyConfiguration(new MusicFileQualityFormatConfiguration());
         modelBuilder.ApplyConfiguration(new MusicFileQualitySampleFormatConfiguration());
         modelBuilder.ApplyConfiguration(new MusicFileWaveformConfiguration());
+        modelBuilder.ApplyConfiguration(new MusicFileStructureConfiguration());
+        modelBuilder.ApplyConfiguration(new MusicFileStructureTypeConfiguration());
         modelBuilder.ApplyConfiguration(new MusicFileStemConfiguration());
         modelBuilder.ApplyConfiguration(new MusicFileStemTypeConfiguration());
         modelBuilder.ApplyConfiguration(new MusicFileStemPitchConfiguration());
@@ -189,6 +191,8 @@ public sealed class MizonDatabaseContext(DbContextOptions<MizonDatabaseContext> 
     public DbSet<MusicFileQualityFormat> MusicFileQualityFormats => Set<MusicFileQualityFormat>();
     public DbSet<MusicFileQualitySampleFormat> MusicFileQualitySampleFormats => Set<MusicFileQualitySampleFormat>();
     public DbSet<MusicFileWaveform> MusicFileWaveforms => Set<MusicFileWaveform>();
+    public DbSet<MusicFileStructure> MusicFileStructures => Set<MusicFileStructure>();
+    public DbSet<MusicFileStructureType> MusicFileStructureTypes => Set<MusicFileStructureType>();
     public DbSet<MusicFileStem> MusicFileStems => Set<MusicFileStem>();
     public DbSet<MusicFileStemType> MusicFileStemTypes => Set<MusicFileStemType>();
     public DbSet<MusicFileStemPitch> MusicFileStemPitches => Set<MusicFileStemPitch>();

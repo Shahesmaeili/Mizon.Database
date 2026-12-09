@@ -26,7 +26,7 @@ public class MusicFile : IEntityTable<int>, IPublicId, ICreate, IUpdate
     public List<MusicFileWaveform> MusicFileWaveforms { get; set; } = [];
     public List<MusicFileStem> MusicFileStems { get; set; } = [];
 
-    //public List<MusicFileStructure> MusicFileStructures { get; set; } = [];
+    public List<MusicFileStructure> MusicFileStructures { get; set; } = [];
 
     //public List<MusicFileBeat> Beats { get; set; } = [];
 
