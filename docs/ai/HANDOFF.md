@@ -1,5 +1,11 @@
 # Database handoff — 2026-11-10
 
+## Voice conversion schema — 2026-12-16
+
+The model records full vocal-stem training inputs and one shared output per
+music and model version. See the [schema handoff](tasks/2026-12-16-voice-conversion-schema.md)
+for the remaining server, SDK, and Windows work.
+
 ## Timed music file structure — 2026-12-09
 
 MusicFileStructureTypes seeds ten bilingual lookup entries with distinct colors.

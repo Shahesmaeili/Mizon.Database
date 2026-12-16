@@ -27,6 +27,7 @@ var passed = 0;
 await Run("Default context resolves the generated compiled model", VerifyCompiledModel);
 await Run("Convention-only entities retain table names and cached sets", VerifyConventionEntities);
 await Run("Track music videos enforce one link and protect media references", VerifyTrackMusicVideo);
+await Run("Voice variants share one output per track and model version", VerifyMusicVoiceVariant);
 await Run("Pooled context resets after Dispose", () => VerifyPooledContext(false));
 await Run("Pooled context resets after DisposeAsync", () => VerifyPooledContext(true));
 
@@ -105,6 +106,29 @@ static async Task VerifyTrackMusicVideo()
         "A track can have at most one linked music video.");
     Assert(video.FindProperty(nameof(MusicVideo.CoverMediaId))!.IsNullable,
         "An optional thumbnail must not prevent a linked video from playing.");
+}
+
+static async Task VerifyMusicVoiceVariant()
+{
+    await using var context = CreateContext(new SuppressSaveChangesInterceptor());
+    VerifySet(context, () => context.MusicVoiceVariants, "MusicVoiceVariants");
+    VerifySet(context, () => context.PersonVoiceModelTrainingFiles, "PersonVoiceModelTrainingFiles");
+
+    var variant = context.Model.FindEntityType(typeof(MusicVoiceVariant))!;
+    Assert(variant.GetIndexes().Any(index => index.IsUnique && index.Properties.Select(property => property.Name)
+        .SequenceEqual([nameof(MusicVoiceVariant.MusicId), nameof(MusicVoiceVariant.PersonVoiceModelVersionId)])),
+        "Conversion requests must share a row for each track and model version.");
+    Assert(variant.FindProperty(nameof(MusicVoiceVariant.MusicFileId))!.IsNullable,
+        "An in-progress conversion must be allowed to exist before the mix is published.");
+    Assert(variant.GetForeignKeys().All(key => key.DeleteBehavior == DeleteBehavior.Restrict),
+        "Deleting a source or output must not cascade into shared conversion records.");
+
+    var trainingFile = context.Model.FindEntityType(typeof(PersonVoiceModelTrainingFile))!;
+    Assert(trainingFile.GetForeignKeys().Any(key => key.PrincipalEntityType.ClrType == typeof(MusicFileStem)),
+        "Training must use the existing complete vocal stem.");
+    Assert(trainingFile.GetIndexes().Any(index => index.IsUnique && index.Properties.Select(property => property.Name)
+        .SequenceEqual([nameof(PersonVoiceModelTrainingFile.PersonVoiceModelVersionId), nameof(PersonVoiceModelTrainingFile.MusicFileStemId)])),
+        "A model version cannot train twice on the same stem.");
 }
 
 static void VerifySet<TEntity>(MizonDatabaseContext context, Func<DbSet<TEntity>> getSet, string tableName)

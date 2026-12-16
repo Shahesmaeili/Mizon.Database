@@ -95,6 +95,11 @@ public sealed class MizonDatabaseContext(DbContextOptions<MizonDatabaseContext> 
         modelBuilder.ApplyConfiguration(new MusicFileStructureConfiguration());
         modelBuilder.ApplyConfiguration(new MusicFileStructureTypeConfiguration());
         modelBuilder.ApplyConfiguration(new MusicFileStemConfiguration());
+        modelBuilder.ApplyConfiguration(new PersonVoiceModelConfiguration());
+        modelBuilder.ApplyConfiguration(new PersonVoiceModelVersionConfiguration());
+        modelBuilder.ApplyConfiguration(new PersonVoiceModelTrainingFileConfiguration());
+        modelBuilder.ApplyConfiguration(new MusicVoiceVariantConfiguration());
+        modelBuilder.ApplyConfiguration(new MusicVoiceVariantStatusTypeConfiguration());
         modelBuilder.ApplyConfiguration(new MusicFileStemTypeConfiguration());
         modelBuilder.ApplyConfiguration(new MusicFileStemPitchConfiguration());
         modelBuilder.ApplyConfiguration(new PersonConfiguration());
@@ -194,6 +199,11 @@ public sealed class MizonDatabaseContext(DbContextOptions<MizonDatabaseContext> 
     public DbSet<MusicFileStructure> MusicFileStructures => Set<MusicFileStructure>();
     public DbSet<MusicFileStructureType> MusicFileStructureTypes => Set<MusicFileStructureType>();
     public DbSet<MusicFileStem> MusicFileStems => Set<MusicFileStem>();
+    public DbSet<PersonVoiceModel> PersonVoiceModels => Set<PersonVoiceModel>();
+    public DbSet<PersonVoiceModelVersion> PersonVoiceModelVersions => Set<PersonVoiceModelVersion>();
+    public DbSet<PersonVoiceModelTrainingFile> PersonVoiceModelTrainingFiles => Set<PersonVoiceModelTrainingFile>();
+    public DbSet<MusicVoiceVariant> MusicVoiceVariants => Set<MusicVoiceVariant>();
+    public DbSet<MusicVoiceVariantStatusType> MusicVoiceVariantStatusTypes => Set<MusicVoiceVariantStatusType>();
     public DbSet<MusicFileStemType> MusicFileStemTypes => Set<MusicFileStemType>();
     public DbSet<MusicFileStemPitch> MusicFileStemPitches => Set<MusicFileStemPitch>();
 
