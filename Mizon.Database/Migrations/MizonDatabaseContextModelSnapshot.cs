@@ -16,7 +16,7 @@ partial class MizonDatabaseContextModelSnapshot : ModelSnapshot
     // If you encounter a merge conflict in the line below, it means you need to
     // discard one of the migration branches and recreate its migrations on top of
     // the other branch. See https://aka.ms/efcore-docs-migrations-conflicts for more info.
-    public override string LastMigrationId => "20261216174740_AddMusicVoiceVariants";
+    public override string LastMigrationId => "20261217091300_AddMusicFileMelodySearch";
 
     protected override void BuildModel(ModelBuilder modelBuilder)
     {
@@ -1617,6 +1617,98 @@ partial class MizonDatabaseContextModelSnapshot : ModelSnapshot
                     .IsUnique();
 
                 b.ToTable("MusicFiles");
+            });
+
+        modelBuilder.Entity("Mizon.Database.Entities.MusicFileMelodyHash", b =>
+            {
+                b.Property<long>("MusicFileMelodySegmentId")
+                    .HasColumnType("bigint");
+
+                b.Property<int>("Hash")
+                    .HasColumnType("int");
+
+                b.Property<int>("OffsetInMilliseconds")
+                    .HasColumnType("int");
+
+                b.HasKey("MusicFileMelodySegmentId", "Hash", "OffsetInMilliseconds");
+
+                var index = b.HasIndex("Hash");
+
+                SqlServerIndexBuilderExtensions.IncludeProperties(index, new[] { "MusicFileMelodySegmentId", "OffsetInMilliseconds" });
+
+                b.ToTable("MusicFileMelodyHashes", t =>
+                    {
+                        t.HasCheckConstraint("CK_MusicFileMelodyHashes_Offset", "[OffsetInMilliseconds] >= 0");
+                    });
+            });
+
+        modelBuilder.Entity("Mizon.Database.Entities.MusicFileMelodyIndex", b =>
+            {
+                var id = b.Property<int>("Id")
+                    .ValueGeneratedOnAdd()
+                    .HasColumnType("int");
+
+                SqlServerPropertyBuilderExtensions.UseIdentityColumn(id);
+
+                b.Property<int>("AlgorithmVersion")
+                    .HasColumnType("int");
+
+                b.Property<DateTimeOffset>("CreateDateTime")
+                    .HasColumnType("datetimeoffset");
+
+                b.Property<int>("MusicFileId")
+                    .HasColumnType("int");
+
+                b.Property<int>("SourceMediaId")
+                    .HasColumnType("int");
+
+                b.Property<byte[]>("SourceSha256")
+                    .IsRequired()
+                    .HasMaxLength(32)
+                    .HasColumnType("binary(32)")
+                    .IsFixedLength();
+
+                b.HasKey("Id");
+
+                b.HasIndex("SourceMediaId");
+
+                b.HasIndex("MusicFileId", "AlgorithmVersion")
+                    .IsUnique();
+
+                b.ToTable("MusicFileMelodyIndexes");
+            });
+
+        modelBuilder.Entity("Mizon.Database.Entities.MusicFileMelodySegment", b =>
+            {
+                var id = b.Property<long>("Id")
+                    .ValueGeneratedOnAdd()
+                    .HasColumnType("bigint");
+
+                SqlServerPropertyBuilderExtensions.UseIdentityColumn(id);
+
+                b.Property<int>("EndTimeInMilliseconds")
+                    .HasColumnType("int");
+
+                b.Property<int>("MusicFileMelodyIndexId")
+                    .HasColumnType("int");
+
+                b.Property<byte[]>("PitchFrames")
+                    .IsRequired()
+                    .HasMaxLength(2048)
+                    .HasColumnType("varbinary(2048)");
+
+                b.Property<int>("StartTimeInMilliseconds")
+                    .HasColumnType("int");
+
+                b.HasKey("Id");
+
+                b.HasIndex("MusicFileMelodyIndexId", "StartTimeInMilliseconds")
+                    .IsUnique();
+
+                b.ToTable("MusicFileMelodySegments", t =>
+                    {
+                        t.HasCheckConstraint("CK_MusicFileMelodySegments_TimeRange", "[StartTimeInMilliseconds] >= 0 AND [EndTimeInMilliseconds] > [StartTimeInMilliseconds]");
+                    });
             });
 
         modelBuilder.Entity("Mizon.Database.Entities.MusicFileQuality", b =>
@@ -4399,6 +4491,47 @@ partial class MizonDatabaseContextModelSnapshot : ModelSnapshot
                 b.Navigation("Music");
             });
 
+        modelBuilder.Entity("Mizon.Database.Entities.MusicFileMelodyHash", b =>
+            {
+                b.HasOne("Mizon.Database.Entities.MusicFileMelodySegment", "MusicFileMelodySegment")
+                    .WithMany("MusicFileMelodyHashes")
+                    .HasForeignKey("MusicFileMelodySegmentId")
+                    .OnDelete(DeleteBehavior.Cascade)
+                    .IsRequired();
+
+                b.Navigation("MusicFileMelodySegment");
+            });
+
+        modelBuilder.Entity("Mizon.Database.Entities.MusicFileMelodyIndex", b =>
+            {
+                b.HasOne("Mizon.Database.Entities.MusicFile", "MusicFile")
+                    .WithMany()
+                    .HasForeignKey("MusicFileId")
+                    .OnDelete(DeleteBehavior.Restrict)
+                    .IsRequired();
+
+                b.HasOne("Mizon.Database.Entities.Media", "SourceMedia")
+                    .WithMany()
+                    .HasForeignKey("SourceMediaId")
+                    .OnDelete(DeleteBehavior.Restrict)
+                    .IsRequired();
+
+                b.Navigation("MusicFile");
+
+                b.Navigation("SourceMedia");
+            });
+
+        modelBuilder.Entity("Mizon.Database.Entities.MusicFileMelodySegment", b =>
+            {
+                b.HasOne("Mizon.Database.Entities.MusicFileMelodyIndex", "MusicFileMelodyIndex")
+                    .WithMany("MusicFileMelodySegments")
+                    .HasForeignKey("MusicFileMelodyIndexId")
+                    .OnDelete(DeleteBehavior.Cascade)
+                    .IsRequired();
+
+                b.Navigation("MusicFileMelodyIndex");
+            });
+
         modelBuilder.Entity("Mizon.Database.Entities.MusicFileQuality", b =>
             {
                 b.HasOne("Mizon.Database.Entities.MusicFile", "MusicFile")
@@ -5298,6 +5431,16 @@ partial class MizonDatabaseContextModelSnapshot : ModelSnapshot
                 b.Navigation("MusicFileStructures");
 
                 b.Navigation("MusicFileWaveforms");
+            });
+
+        modelBuilder.Entity("Mizon.Database.Entities.MusicFileMelodyIndex", b =>
+            {
+                b.Navigation("MusicFileMelodySegments");
+            });
+
+        modelBuilder.Entity("Mizon.Database.Entities.MusicFileMelodySegment", b =>
+            {
+                b.Navigation("MusicFileMelodyHashes");
             });
 
         modelBuilder.Entity("Mizon.Database.Entities.MusicFileQualityBitDepth", b =>
